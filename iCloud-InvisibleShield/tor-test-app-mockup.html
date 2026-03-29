@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TorTestApp - Mockup</title>
+<style>
+  :root {
+    --ink: #0b1112;
+    --teal: #1bd1c5;
+    --amber: #f3b45b;
+    --smoke: rgba(255, 255, 255, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Rajdhani", "Space Grotesk", "Helvetica Neue", sans-serif;
+    background: radial-gradient(900px 700px at 10% 20%, #1b2b32 0%, transparent 60%),
+      radial-gradient(700px 600px at 80% 10%, #2a1d12 0%, transparent 55%),
+      linear-gradient(140deg, #070b0d, #0d1517 55%, #0b1215);
+    color: #e6f1f2;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    animation: fadeup 0.8s ease-out;
+  }
+
+  .title {
+    font-size: 30px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(27, 209, 197, 0.15);
+    color: var(--teal);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+    margin-top: 28px;
+  }
+
+  .panel {
+    background: rgba(6, 10, 12, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+  }
+
+  .ghost {
+    display: grid;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .ghost h2 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .toggle-btn {
+    width: 140px;
+    height: 56px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #1bd1c5, #79ffe5);
+    border: none;
+    color: #0a1213;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .status-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 18px rgba(243, 180, 91, 0.8);
+  }
+
+  .log {
+    font-family: "IBM Plex Mono", "JetBrains Mono", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #b7c6c8;
+  }
+
+  .progress {
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+
+  .progress span {
+    display: block;
+    height: 100%;
+    width: 68%;
+    background: linear-gradient(90deg, #1bd1c5, #f3b45b);
+    animation: pulse 2.8s ease-in-out infinite;
+  }
+
+  .stack {
+    display: grid;
+    gap: 16px;
+  }
+
+  .card-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--smoke);
+  }
+
+  .card-row strong {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  @keyframes fadeup {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0% { filter: brightness(0.9); }
+    50% { filter: brightness(1.2); }
+    100% { filter: brightness(0.9); }
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">TorTestApp</div>
+      <div class="badge">Ghost Mode Console</div>
+    </header>
+
+    <section class="hero">
+      <div class="panel ghost" style="animation: fadeup 1s ease-out;">
+        <h2>Start Ghost Mode</h2>
+        <div class="toggle">
+          <button class="toggle-btn">Activate</button>
+          <div>
+            <div class="status-dot"></div>
+            <div style="font-size: 13px; margin-top: 6px; color: #f3b45b;">Tor bootstrapping</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;">Bootstrap Progress</div>
+          <div class="progress"><span></span></div>
+        </div>
+        <div class="log">
+          [22:14:01] Tor binary verified<br />
+          [22:14:02] Launching torrc config<br />
+          [22:14:07] Circuit established - 4 hops
+        </div>
+      </div>
+
+      <div class="panel" style="animation: fadeup 1.2s ease-out;">
+        <div class="stack">
+          <div class="card-row">
+            <strong>Exit Node</strong>
+            <span>de-frankfurt-11</span>
+          </div>
+          <div class="card-row">
+            <strong>Latency</strong>
+            <span>182 ms</span>
+          </div>
+          <div class="card-row">
+            <strong>Session Window</strong>
+            <span>00:42:18</span>
+          </div>
+        </div>
+        <div style="margin-top: 18px; font-size: 14px; color: #b7c6c8;">
+          Manual override and torrc preview available in advanced mode.
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

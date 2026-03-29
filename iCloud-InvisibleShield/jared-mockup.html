@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jared Scripts - Mockup</title>
+<style>
+  :root {
+    --bg: #0a0f0b;
+    --grid: rgba(120, 255, 156, 0.08);
+    --green: #7bff9c;
+    --amber: #ffd38a;
+    --panel: rgba(12, 18, 13, 0.78);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Share Tech Mono", "IBM Plex Mono", monospace;
+    color: #e6f4ea;
+    background: repeating-linear-gradient(0deg, var(--grid), var(--grid) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(90deg, var(--grid), var(--grid) 1px, transparent 1px, transparent 40px),
+      radial-gradient(800px 600px at 20% 10%, rgba(123, 255, 156, 0.15), transparent 60%),
+      linear-gradient(150deg, #060a07, #0b120c 55%, #060a08);
+    min-height: 100vh;
+  }
+
+  .shell {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 36px 24px 64px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    animation: scanin 0.8s ease-out;
+  }
+
+  .title {
+    font-size: 26px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .status {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(123, 255, 156, 0.14);
+    color: var(--green);
+    border: 1px solid rgba(123, 255, 156, 0.35);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 24px;
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid rgba(123, 255, 156, 0.18);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+  }
+
+  .script {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(123, 255, 156, 0.08);
+    margin-bottom: 12px;
+  }
+
+  .script button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.06);
+    color: #e6f4ea;
+    cursor: pointer;
+  }
+
+  .terminal {
+    font-size: 13px;
+    line-height: 1.6;
+    background: #050905;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(123, 255, 156, 0.2);
+  }
+
+  .terminal .warn { color: var(--amber); }
+  .terminal .ok { color: var(--green); }
+
+  .legend {
+    margin-top: 12px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #b4c6b8;
+  }
+
+  @keyframes scanin {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="title">Jared Control Scripts</div>
+      <div class="status">Tor Toolkit Ready</div>
+    </header>
+
+    <div class="grid">
+      <div class="panel" style="animation: scanin 1s ease-out;">
+        <div class="script">
+          <div>startGhostMode.swift</div>
+          <button>Run</button>
+        </div>
+        <div class="script">
+          <div>alternative_tor_path.swift</div>
+          <button>Run</button>
+        </div>
+        <div class="script">
+          <div>tor_commands.sh</div>
+          <button>Open</button>
+        </div>
+        <div class="legend">Quick actions for local Tor routing and diagnostics.</div>
+      </div>
+
+      <div class="panel" style="animation: scanin 1.1s ease-out;">
+        <div class="terminal">
+          &gt; checking tor binary location... <span class="ok">ok</span><br />
+          &gt; launching ghost mode... <span class="ok">connected</span><br />
+          &gt; circuit build time: 9.8s<br />
+          &gt; note: <span class="warn">ensure torrc file is bundled</span>
+        </div>
+        <div class="legend">Live output from local script runs.</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
